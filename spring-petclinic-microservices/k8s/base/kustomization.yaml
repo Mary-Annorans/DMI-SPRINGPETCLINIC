@@ -1,0 +1,42 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: petclinic
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - db-secret.yaml
+  - config-server.yaml
+  - discovery-server.yaml
+  - api-gateway.yaml
+  - customers-service.yaml
+  - visits-service.yaml
+  - vets-service.yaml
+  - genai-service.yaml
+  - ingress.yaml
+
+# Replace ACCOUNT_ID with your AWS account ID before applying.
+# Get it with: aws sts get-caller-identity --query Account --output text --profile mary-ann
+images:
+  - name: config-server
+    newName: ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com/petclinic/config-server
+    newTag: latest
+  - name: discovery-server
+    newName: ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com/petclinic/discovery-server
+    newTag: latest
+  - name: api-gateway
+    newName: ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com/petclinic/api-gateway
+    newTag: latest
+  - name: customers-service
+    newName: ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com/petclinic/customers-service
+    newTag: latest
+  - name: visits-service
+    newName: ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com/petclinic/visits-service
+    newTag: latest
+  - name: vets-service
+    newName: ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com/petclinic/vets-service
+    newTag: latest
+  - name: genai-service
+    newName: ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com/petclinic/genai-service
+    newTag: latest
